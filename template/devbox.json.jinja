@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.0/.schema/devbox.schema.json",
+  "packages": [
+    "python@{{ python_version }}",
+    "uv@latest",
+    "ruff@latest",
+    "ty@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "uv sync",
+      "echo '{{ project_name }} dev environment ready.'"
+    ],
+    "scripts": {
+      "test":      "uv run pytest tests/ -v --cov=src/{{ project_slug }} --cov-report=term-missing",
+      "lint":      "ruff check . && ruff format --check .",
+      "format":    "ruff format . && ruff check --fix .",
+      "typecheck": "ty check src/{{ project_slug }}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+_subdirectory: template
+_templates_suffix: .jinja
+
+questions:
+  project_name:
+    type: str
+    help: "Human-readable project name (e.g. My Cool Project)"
+
+  project_slug:
+    type: str
+    help: "Python package name, used for the src/ folder and imports (e.g. my_cool_project)"
+    default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+
+  project_description:
+    type: str
+    help: "One-line description of the project"
+
+  author_name:
+    type: str
+    help: "Your full name"
+
+  author_email:
+    type: str
+    help: "Your email address"
+
+  python_version:
+    type: str
+    help: "Python version to use"
+    default: "3.14"

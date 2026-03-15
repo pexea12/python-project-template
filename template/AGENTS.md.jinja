@@ -1,0 +1,47 @@
+# {{ project_name }}
+
+{{ project_description }}
+
+## Tech Stack
+
+- **Python {{ python_version }}** managed by devbox
+- **uv** — package and environment manager
+- **devbox** — reproducible dev environment via Nix
+- **ruff** — linter and formatter
+- **ty** — type checker
+- **pytest** — testing framework
+
+## Project Structure
+
+```
+src/{{ project_slug }}/   # Source code
+tests/                     # Test suite
+docs/                      # Documentation
+```
+
+## Dev Commands
+
+All commands run through devbox:
+
+```bash
+devbox run test       # Run tests
+devbox run lint       # Check linting and formatting
+devbox run format     # Auto-fix linting and formatting
+devbox run typecheck  # Run type checker
+```
+
+Or directly with uv:
+
+```bash
+uv run pytest tests/ -v
+uv run ruff check .
+uv run ty check src/{{ project_slug }}
+```
+
+## Conventions
+
+- **Line length**: 100 characters
+- **Imports**: Absolute imports only (relative imports banned via ruff TID252)
+- **Docstrings**: Not required on self-evident code (ruff `D` rules disabled)
+- **Tests**: Use `assert` directly — pytest style, no unittest
+- All Python commands must run via `uv run` or `devbox run`

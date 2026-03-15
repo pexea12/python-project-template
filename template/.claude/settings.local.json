@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(devbox run:*)",
+      "Bash(devbox search:*)",
+      "Bash(devbox version:*)",
+      "Bash(uv run:*)",
+      "Bash(uv add:*)",
+      "Bash(uv sync:*)"
+    ]
+  }
+}
