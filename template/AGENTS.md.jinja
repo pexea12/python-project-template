@@ -43,5 +43,6 @@ uv run ty check src/{{ project_slug }}
 - **Line length**: 100 characters
 - **Imports**: Absolute imports only (relative imports banned via ruff TID252)
 - **Docstrings**: Not required on self-evident code (ruff `D` rules disabled)
+- **Comments/docstrings**: Don't add redundant ones. If the code is self-explanatory, leave it uncommented. Only add a comment or docstring when it provides extra context the code cannot convey on its own (e.g. *why* a workaround exists, non-obvious API quirks, business rules).
 - **Tests**: Use `assert` directly — pytest style, no unittest
 - All Python commands must run via `uv run` or `devbox run`

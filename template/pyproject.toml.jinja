@@ -15,10 +15,10 @@ packages = ["src/{{ project_slug }}"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
-    "pytest-cov>=6.0",
-    "ruff>=0.9",
-    "ty>=0.0.1a1",
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
+    "ruff>=0.15",
+    "ty>=0.0.62",
 ]
 
 [tool.ruff]
@@ -27,7 +27,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["D"]
+ignore = ["D", "COM812"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
